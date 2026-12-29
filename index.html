@@ -2214,11 +2214,12 @@
         });
         updateToTop();
 
-        /* ---------------- AI helper (user-configured relay, no built-in key) ---------------- */
+        /* ---------------- AI helper (preset relay, overridable in settings; no built-in key) ---------------- */
         var AI_ENDPOINT_KEY = "tomato-ai-endpoint";
+        var AI_ENDPOINT_DEFAULT = "https://tomato-ai.dairuofan211.workers.dev";
         function aiEndpoint() {
-          try { return (localStorage.getItem(AI_ENDPOINT_KEY) || "").trim(); }
-          catch (e) { return ""; }
+          try { return (localStorage.getItem(AI_ENDPOINT_KEY) || "").trim() || AI_ENDPOINT_DEFAULT; }
+          catch (e) { return AI_ENDPOINT_DEFAULT; }
         }
         function aiContext() {
           var r = calculate();
@@ -2250,7 +2251,8 @@
             if (value) localStorage.setItem(AI_ENDPOINT_KEY, value);
             else localStorage.removeItem(AI_ENDPOINT_KEY);
           } catch (e) {}
-          toast(value ? "中转服务地址已保存" : "中转服务地址已清空");
+          if (!value) $("aiEndpointInput").value = AI_ENDPOINT_DEFAULT;
+          toast(value ? "中转服务地址已保存" : "已恢复默认中转地址");
         });
 
         /* POST to the relay; resolves with reply text or throws a friendly message. */
