@@ -381,11 +381,186 @@
         max-width: 88vw; text-align: center;
       }
       .toast.show { transform: translate(-50%, 0); }
+
+      /* ---------- big-text toggle bar ---------- */
+      .bigtext-bar {
+        display: flex; align-items: center; gap: 14px;
+        background: #fff; border: 2.5px solid var(--ink); border-radius: 20px;
+        box-shadow: var(--card-shadow); padding: 13px 16px; margin-bottom: 18px;
+      }
+      .bigtext-badge {
+        flex: none; display: grid; place-items: center;
+        width: 48px; height: 48px; border-radius: 14px;
+        background: var(--red); color: #fff;
+        font-size: 21px; font-weight: 900; letter-spacing: .02em;
+        border: 2px solid var(--ink); transform: rotate(-3deg);
+        box-shadow: 2px 2px 0 rgba(38,53,31,.9);
+      }
+      .bigtext-text { flex: 1; min-width: 0; }
+      .bigtext-text b { display: block; font-size: 20px; font-weight: 900; line-height: 1.25; }
+      .bigtext-text span { font-size: 13.5px; font-weight: 700; opacity: .65; }
+      .switch-lg { width: 64px; height: 38px; }
+      .switch-lg .track::after { width: 30px; height: 30px; }
+      .switch-lg input:checked + .track::after { transform: translateX(26px); }
+
+      /* ---------- voice ---------- */
+      .voice-btn {
+        appearance: none; cursor: pointer; font: inherit; width: 100%;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        background: var(--green); color: #fff;
+        font-size: 17px; font-weight: 900; padding: 15px 12px; margin-top: 14px;
+        border: 2px solid var(--ink); border-radius: 16px;
+        box-shadow: 3px 3px 0 rgba(38,53,31,.9);
+        transition: transform .1s ease, box-shadow .1s ease, background .15s ease;
+      }
+      .voice-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 rgba(38,53,31,.9); }
+      .voice-btn.speaking { background: var(--red); }
+      .voice-icon { display: inline-flex; flex: none; }
+      .voice-icon svg { width: 25px; height: 25px; }
+      .voice-note { margin: 9px 2px 0; font-size: 13px; font-weight: 700; opacity: .65; text-align: center; }
+
+      /* ---------- compound fertilizer ---------- */
+      .compound-intro { margin: 0 0 12px; font-size: 14.5px; font-weight: 600; line-height: 1.65; opacity: .9; }
+      .compound-result {
+        margin-top: 14px; background: #eaf4e2;
+        border: 2px solid var(--ink); border-radius: 18px; padding: 15px 16px;
+      }
+      .compound-amount-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+      .compound-amount-label { font-size: 15.5px; font-weight: 900; }
+      .compound-amount { font-size: 34px; font-weight: 900; color: var(--red); line-height: 1.05; font-variant-numeric: tabular-nums; }
+      .compound-amount small { font-size: 15px; color: var(--ink); font-weight: 800; }
+      .compound-sub { font-size: 13.5px; font-weight: 700; opacity: .8; margin-top: 5px; font-variant-numeric: tabular-nums; }
+      .compound-basis {
+        margin-top: 11px; padding-top: 11px;
+        border-top: 1.5px dashed rgba(38,53,31,.4);
+        font-size: 14.5px; font-weight: 700; line-height: 1.65;
+      }
+      .compound-basis b { color: var(--red); }
+      .compound-row { display: flex; gap: 9px; align-items: flex-start; margin-top: 9px; font-size: 14.5px; font-weight: 700; line-height: 1.6; }
+      .compound-tag {
+        flex: none; font-size: 12px; font-weight: 900; color: #fff;
+        background: var(--green); border: 1.5px solid var(--ink);
+        border-radius: 999px; padding: 2px 9px; margin-top: 1px; white-space: nowrap;
+      }
+      .compound-tag.need { background: #e8a812; color: var(--ink); }
+      .compound-note { margin-top: 11px; font-size: 13.5px; font-weight: 700; opacity: .75; line-height: 1.6; }
+      .compound-empty { font-size: 15px; font-weight: 800; text-align: center; padding: 8px 4px; line-height: 1.65; }
+
+      /* ---------- big-text mode (~1.25x type, bigger targets) ---------- */
+      html.big-text body { font-size: 18px; line-height: 1.65; }
+      html.big-text .wrap { max-width: 560px; padding: 20px 14px 48px; }
+      html.big-text h1 { font-size: 48px; line-height: 1.15; }
+      html.big-text .subtitle { font-size: 17.5px; }
+      html.big-text .sticker { font-size: 15px; padding: 7px 14px; }
+      html.big-text .live-badge { position: static; display: inline-block; margin-top: 12px; font-size: 14px; padding: 7px 13px; }
+      html.big-text .bigtext-bar { padding: 16px; }
+      html.big-text .bigtext-badge { width: 56px; height: 56px; font-size: 24px; }
+      html.big-text .bigtext-text b { font-size: 23px; }
+      html.big-text .bigtext-text span { font-size: 15.5px; }
+      html.big-text .switch-lg { width: 72px; height: 42px; }
+      html.big-text .switch-lg .track::after { width: 34px; height: 34px; }
+      html.big-text .switch-lg input:checked + .track::after { transform: translateX(30px); }
+      html.big-text .card { padding: 20px; border-radius: 26px; margin-bottom: 20px; }
+      html.big-text .photo-card { padding: 0; }
+      html.big-text .card-head { flex-wrap: wrap; }
+      html.big-text .card-head h2 { font-size: 23px; }
+      html.big-text .card-head span { font-size: 14px; }
+      html.big-text .price-tag { font-size: 15px; padding: 8px 15px 8px 18px; }
+      html.big-text .photo-caption .stage-name { font-size: 29px; }
+      html.big-text .photo-caption .stage-line { font-size: 17px; line-height: 1.5; }
+      html.big-text .stage-btn { font-size: 18.5px; padding: 15px 2px; border-radius: 18px; }
+      html.big-text .stage-advice { font-size: 17.5px; line-height: 1.7; padding: 14px 16px; }
+      html.big-text .ov-cell { padding: 14px 4px 12px; }
+      html.big-text .ov-num { font-size: 26px; }
+      html.big-text .ov-num small { font-size: 14px; }
+      html.big-text .ov-label { font-size: 13.5px; line-height: 1.45; }
+      html.big-text .field { margin-bottom: 22px; }
+      html.big-text .field-row { flex-wrap: wrap; gap: 4px 10px; }
+      html.big-text .field-row label { font-size: 18.5px; }
+      html.big-text .field-val { font-size: 20px; }
+      html.big-text .field-val small { font-size: 14.5px; }
+      html.big-text .range-scale { font-size: 13.5px; }
+      html.big-text input[type="range"] { height: 14px; margin: 10px 0; }
+      html.big-text input[type="range"]::-webkit-slider-thumb { width: 34px; height: 34px; }
+      html.big-text input[type="range"]::-moz-range-thumb { width: 30px; height: 30px; }
+      html.big-text .stepper button { width: 46px; height: 46px; font-size: 24px; }
+      html.big-text .stepper .step-val { min-width: 88px; height: 46px; line-height: 42px; font-size: 20px; }
+      html.big-text .stepper-row { flex-wrap: wrap; }
+      html.big-text .stepper-row .sr-label { font-size: 18px; }
+      html.big-text .stepper-row .sr-label small { font-size: 14px; }
+      html.big-text .switch-row { padding: 16px 0; }
+      html.big-text .switch-row .sw-text b { font-size: 18.5px; }
+      html.big-text .switch-row .sw-text span { font-size: 14.5px; line-height: 1.5; }
+      html.big-text .switch:not(.switch-lg) { width: 64px; height: 38px; }
+      html.big-text .switch:not(.switch-lg) .track::after { width: 30px; height: 30px; }
+      html.big-text .switch:not(.switch-lg) input:checked + .track::after { transform: translateX(26px); }
+      html.big-text .mini-grid { gap: 10px; }
+      html.big-text .mini-field label { font-size: 15.5px; line-height: 1.45; }
+      html.big-text .mini-field input { font-size: 19px; padding: 12px 4px; }
+      html.big-text .fert-card { padding: 18px 16px 15px; }
+      html.big-text .fert-top { flex-wrap: wrap; }
+      html.big-text .fert-name { font-size: 21px; }
+      html.big-text .fert-role { font-size: 15px; }
+      html.big-text .fert-amount .big { font-size: 38px; }
+      html.big-text .fert-amount .big small { font-size: 16px; }
+      html.big-text .fert-meta { font-size: 15.5px; gap: 8px 16px; }
+      html.big-text .fert-toggle-hint { font-size: 14px; }
+      html.big-text .split-row { font-size: 17px; padding: 6px 0; }
+      html.big-text .voice-btn { font-size: 20px; padding: 19px 12px; }
+      html.big-text .voice-icon svg { width: 30px; height: 30px; }
+      html.big-text .voice-note { font-size: 15.5px; }
+      html.big-text .compound-intro { font-size: 17px; line-height: 1.75; }
+      html.big-text .compound-amount-label { font-size: 18px; }
+      html.big-text .compound-amount { font-size: 42px; }
+      html.big-text .compound-amount small { font-size: 17px; }
+      html.big-text .compound-sub { font-size: 15.5px; }
+      html.big-text .compound-basis { font-size: 17px; line-height: 1.75; }
+      html.big-text .compound-row { font-size: 17px; line-height: 1.7; }
+      html.big-text .compound-tag { font-size: 14px; padding: 3px 11px; }
+      html.big-text .compound-note { font-size: 15.5px; }
+      html.big-text .compound-empty { font-size: 17.5px; }
+      html.big-text .shop-row .shop-name { font-size: 18.5px; }
+      html.big-text .shop-row .shop-sub { font-size: 14.5px; }
+      html.big-text .shop-bags { font-size: 23px; }
+      html.big-text .shop-cost { font-size: 14.5px; }
+      html.big-text .btn { font-size: 18px; padding: 16px 10px; }
+      html.big-text .btn-red { font-size: 20px; padding: 19px 10px; }
+      html.big-text .timeline { margin-left: 10px; padding-left: 30px; }
+      html.big-text .tl-item { padding: 12px; }
+      html.big-text .tl-item::before { left: -29px; top: 18px; width: 15px; height: 15px; }
+      html.big-text .tl-item b { font-size: 18.5px; }
+      html.big-text .tl-item p { font-size: 16px; line-height: 1.65; }
+      html.big-text .task { font-size: 17.5px; padding: 14px; }
+      html.big-text .task .box { width: 30px; height: 30px; }
+      html.big-text .task.done .box::after { left: 9px; top: 4px; width: 8px; height: 15px; }
+      html.big-text .chip-row { gap: 10px; }
+      html.big-text .chip { font-size: 16.5px; padding: 11px 17px; }
+      html.big-text .symptom-panel { font-size: 17px; line-height: 1.75; padding: 15px 17px; }
+      html.big-text .tip-card { padding: 20px; }
+      html.big-text .tip-text { font-size: 19.5px; line-height: 1.75; }
+      html.big-text .tip-btn { font-size: 16.5px; padding: 13px 24px; }
+      html.big-text .record-date { font-size: 15.5px; }
+      html.big-text .record-del { font-size: 14.5px; padding: 7px 14px; }
+      html.big-text .record-body { font-size: 16px; line-height: 1.8; }
+      html.big-text .empty-note { font-size: 16.5px; line-height: 1.7; }
+      html.big-text details.faq summary { font-size: 18.5px; padding: 16px 30px 16px 2px; line-height: 1.5; }
+      html.big-text details.faq p { font-size: 17px; line-height: 1.75; }
+      html.big-text footer p { font-size: 15.5px; line-height: 1.7; }
+      html.big-text footer .foot-strong { font-size: 17px; }
+      html.big-text .toast { font-size: 16.5px; padding: 14px 24px; }
+
       @media (prefers-reduced-motion: reduce) {
         * { transition: none !important; animation: none !important; }
         html { scroll-behavior: auto; }
       }
     </style>
+    <script>
+      /* Apply saved big-text mode before first paint so the page never flashes small */
+      try {
+        var savedState = JSON.parse(localStorage.getItem("tomato-fertilizer-v1") || "null");
+        if (savedState && savedState.bigText) document.documentElement.classList.add("big-text");
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div class="awning" aria-hidden="true"></div>
@@ -396,6 +571,16 @@
         <p class="subtitle">拖动滑杆，施肥量马上跟着变。</p>
         <span class="live-badge"><i></i>实时计算</span>
       </header>
+
+      <!-- Big-text mode toggle -->
+      <div class="bigtext-bar">
+        <span class="bigtext-badge" aria-hidden="true">A+</span>
+        <span class="bigtext-text"><b>大字版</b><span>字更大，按钮更好点</span></span>
+        <label class="switch switch-lg">
+          <input type="checkbox" id="bigTextSwitch" aria-label="大字版" />
+          <span class="track"></span>
+        </label>
+      </div>
 
       <!-- Stage photo: each growth stage has its own real photo -->
       <section class="card photo-card" aria-label="番茄生长阶段照片">
@@ -548,6 +733,37 @@
       <section class="card" aria-label="建议施肥量">
         <div class="card-head"><h2>建议施肥量</h2><span>点开看怎么分次施</span></div>
         <div id="fertCards"></div>
+        <button type="button" class="voice-btn" id="voiceBtn" aria-pressed="false">
+          <span class="voice-icon" id="voiceIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9c1.2 1.8 1.2 4.2 0 6M18.5 6.5c2.4 3.4 2.4 7.6 0 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span id="voiceBtnText">听一听 · 语音播报结果</span>
+        </button>
+        <p class="voice-note" id="voiceNote">点一下，手机会把施肥量读出来。</p>
+      </section>
+
+      <!-- Compound fertilizer conversion -->
+      <section class="card" aria-label="复合肥换算">
+        <div class="card-head"><h2>家里只有复合肥？</h2><span>填包装上的三个数</span></div>
+        <p class="compound-intro">看复合肥袋子上的三个数字，比如写着 <b>15-15-15</b>，就依次填到下面，马上换算出要用多少复合肥。</p>
+        <div class="chip-row" id="compoundPresets">
+          <button type="button" class="chip" data-n="15" data-p="15" data-k="15">15-15-15 平衡型</button>
+          <button type="button" class="chip" data-n="17" data-p="17" data-k="17">17-17-17</button>
+          <button type="button" class="chip" data-n="15" data-p="5" data-k="25">15-5-25 高钾型</button>
+        </div>
+        <div class="mini-grid">
+          <div class="mini-field">
+            <label for="compoundN">氮 <small>%</small></label>
+            <input type="number" id="compoundN" inputmode="decimal" min="0" max="100" step="any" value="15" />
+          </div>
+          <div class="mini-field">
+            <label for="compoundP">磷 <small>%</small></label>
+            <input type="number" id="compoundP" inputmode="decimal" min="0" max="100" step="any" value="15" />
+          </div>
+          <div class="mini-field">
+            <label for="compoundK">钾 <small>%</small></label>
+            <input type="number" id="compoundK" inputmode="decimal" min="0" max="100" step="any" value="15" />
+          </div>
+        </div>
+        <div class="compound-result" id="compoundResult" role="status"></div>
       </section>
 
       <!-- Shopping list -->
@@ -607,7 +823,7 @@
         </details>
         <details class="faq">
           <summary>能用复合肥代替吗？</summary>
-          <p>可以，但要看包装上的氮、磷、钾含量重新换算，不能直接按同样的公斤数代替。</p>
+          <p>可以，但不能直接按同样的公斤数代替。往上翻到“家里只有复合肥？”，把包装上的三个数字填进去，就能换算出要用多少。</p>
         </details>
         <details class="faq">
           <summary>施肥后多久浇水？</summary>
@@ -742,7 +958,9 @@
           tasksDone: {},
           symptom: 0,
           tipIndex: 0,
-          records: []
+          records: [],
+          bigText: false,
+          compoundN: 15, compoundP: 15, compoundK: 15
         };
         var state = {};
         try {
@@ -1027,7 +1245,90 @@
               '<div class="shop-cost">约 ¥' + fmt(Math.round(total * r.prices[f.key])) + "</div></div></div>";
           }).join("");
 
+          renderCompound(r);
           return r;
+        }
+
+        /* Compound fertilizer: back out the pure-nutrient need from the
+           three single-fertilizer results, convert each nutrient through
+           the compound's labelled content, and take the largest amount. */
+        function renderCompound(r) {
+          var box = $("compoundResult");
+          function clampPct(v) { return Math.max(0, Math.min(100, Number(v) || 0)); }
+          var nutrients = [
+            { label: "氮", pct: clampPct(state.compoundN), need: r.total.urea * 0.46 * 0.40, util: 0.40, single: "尿素", singleContent: 0.46 },
+            { label: "磷", pct: clampPct(state.compoundP), need: r.total.phos * 0.14 * 0.20, util: 0.20, single: "普通过磷酸钙", singleContent: 0.14 },
+            { label: "钾", pct: clampPct(state.compoundK), need: r.total.pota * 0.50 * 0.60, util: 0.60, single: "硫酸钾", singleContent: 0.50 }
+          ];
+
+          document.querySelectorAll("#compoundPresets .chip").forEach(function (chip) {
+            chip.classList.toggle("active",
+              Number(chip.dataset.n) === nutrients[0].pct &&
+              Number(chip.dataset.p) === nutrients[1].pct &&
+              Number(chip.dataset.k) === nutrients[2].pct);
+          });
+
+          var usable = nutrients.filter(function (n) { return n.pct > 0; });
+          if (!usable.length) {
+            box.innerHTML = '<div class="compound-empty">先把包装上的三个数字填好，我再帮你算要用多少。</div>';
+            return;
+          }
+          nutrients.forEach(function (n) {
+            n.amount = n.pct > 0 ? n.need / (n.pct / 100 * n.util) : null;
+          });
+          var basis = usable[0];
+          usable.forEach(function (n) { if (n.amount > basis.amount) basis = n; });
+          var amount = basis.amount;
+
+          function supplementRow(n) {
+            var supplied = amount * (n.pct / 100) * n.util;
+            var deficit = n.need - supplied;
+            if (deficit <= 0.01) {
+              return '<div class="compound-row"><span class="compound-tag">够了</span><span>' +
+                n.label + "已经够了，不用再补" + n.single + "。</span></div>";
+            }
+            var extra = deficit / (n.singleContent * n.util);
+            if (n.pct === 0) {
+              return '<div class="compound-row"><span class="compound-tag need">再补</span><span>' +
+                "这袋复合肥里不含" + n.label + "，" + n.single + "照常买约 <b>" + fmt1(extra) + " 公斤</b>。</span></div>";
+            }
+            return '<div class="compound-row"><span class="compound-tag need">再补</span><span>' +
+              n.label + "还差一点，再补" + n.single + "约 <b>" + fmt1(extra) + " 公斤</b>。</span></div>";
+          }
+
+          if (amount <= 0) {
+            var short = nutrients.filter(function (n) { return n.need > 0.01; });
+            if (!short.length) {
+              box.innerHTML = '<div class="compound-empty">土壤和有机肥已经够了，不用再买复合肥。</div>';
+              return;
+            }
+            box.innerHTML =
+              '<div class="compound-amount-row"><span class="compound-amount-label">复合肥不用买</span></div>' +
+              short.map(supplementRow).join("");
+            return;
+          }
+
+          var others = nutrients.filter(function (n) { return n !== basis; });
+          var allEnough = others.every(function (n) {
+            return n.need - amount * (n.pct / 100) * n.util <= 0.01;
+          });
+          var bags = amount / 50;
+          var html =
+            '<div class="compound-amount-row">' +
+              '<span class="compound-amount-label">复合肥一共要用</span>' +
+              '<span class="compound-amount">' + fmt1(amount) + ' <small>公斤</small></span>' +
+            "</div>" +
+            '<div class="compound-sub">每亩约 ' + fmt1(amount / state.area) + " 公斤 · 约 " + fmt1(bags) +
+              " 袋（50公斤/袋，买 " + Math.ceil(bags) + " 袋）</div>" +
+            '<div class="compound-basis">这是按<b>' + basis.label + "</b>的需要算的：三种养分里，照" +
+              basis.label + "来算需要的复合肥最多" +
+              (allEnough ? "，另外两种养分顺带就够了，不用再单买。" : "。") + "</div>" +
+            others.map(supplementRow).join("");
+          if (amount / state.area >= 400) {
+            html += '<div class="compound-note">用量看着大，是因为复合肥里每种养分的含量都不高，这是换算后的正常结果。</div>';
+          }
+          html += '<div class="compound-note">复合肥也要分次施：基肥一部分，追肥分几次，不要一次施完。</div>';
+          box.innerHTML = html;
         }
 
         function planText(r, withBags) {
@@ -1111,6 +1412,96 @@
         bindNumber("priceUrea", "priceUrea");
         bindNumber("pricePhos", "pricePhos");
         bindNumber("pricePota", "pricePota");
+        bindNumber("compoundN", "compoundN");
+        bindNumber("compoundP", "compoundP");
+        bindNumber("compoundK", "compoundK");
+
+        document.querySelectorAll("#compoundPresets .chip").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            state.compoundN = Number(chip.dataset.n);
+            state.compoundP = Number(chip.dataset.p);
+            state.compoundK = Number(chip.dataset.k);
+            $("compoundN").value = state.compoundN;
+            $("compoundP").value = state.compoundP;
+            $("compoundK").value = state.compoundK;
+            renderResults();
+            persist();
+          });
+        });
+
+        /* ---------------- big-text mode ---------------- */
+        var bigTextSwitch = $("bigTextSwitch");
+        bigTextSwitch.checked = !!state.bigText;
+        document.documentElement.classList.toggle("big-text", !!state.bigText);
+        bigTextSwitch.addEventListener("change", function () {
+          state.bigText = bigTextSwitch.checked;
+          document.documentElement.classList.toggle("big-text", state.bigText);
+          persist();
+          toast(state.bigText ? "大字版已打开" : "已恢复正常字号");
+        });
+
+        /* ---------------- voice readout ---------------- */
+        var voiceBtn = $("voiceBtn"), voiceBtnText = $("voiceBtnText"),
+            voiceIcon = $("voiceIcon"), voiceNote = $("voiceNote");
+        var SPEAKER_SVG = '<svg viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9c1.2 1.8 1.2 4.2 0 6M18.5 6.5c2.4 3.4 2.4 7.6 0 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+        var STOP_SVG = '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+        var speaking = false, currentUtterance = null;
+        var voiceSupported = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+        if (!voiceSupported) {
+          voiceNote.textContent = "这个浏览器不支持语音播报，可以换个浏览器试试。";
+        }
+        function setVoiceUI() {
+          voiceBtn.classList.toggle("speaking", speaking);
+          voiceBtn.setAttribute("aria-pressed", speaking ? "true" : "false");
+          voiceBtnText.textContent = speaking ? "停止播报" : "听一听 · 语音播报结果";
+          voiceIcon.innerHTML = speaking ? STOP_SVG : SPEAKER_SVG;
+        }
+        function stopSpeaking() {
+          if (voiceSupported) window.speechSynthesis.cancel();
+          speaking = false;
+          currentUtterance = null;
+          setVoiceUI();
+        }
+        function speakNum(n) { return String(Math.round(n * 10) / 10); }
+        voiceBtn.addEventListener("click", function () {
+          if (!voiceSupported) {
+            toast("这个浏览器不支持语音播报，换个浏览器试试");
+            return;
+          }
+          if (speaking) { stopSpeaking(); return; }
+          var r = calculate();
+          var text = "施肥结果播报。您种了" + speakNum(state.area) + "亩番茄，预计每亩产量" +
+            Math.round(state.yieldPerMu) + "公斤。一共需要：尿素" + speakNum(r.total.urea) +
+            "公斤，普通过磷酸钙" + speakNum(r.total.phos) + "公斤，硫酸钾" +
+            speakNum(r.total.pota) + "公斤。记住分次施用，不要一次施完。";
+          var utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "zh-CN";
+          utterance.rate = 0.92;
+          var voices = window.speechSynthesis.getVoices();
+          for (var i = 0; i < voices.length; i++) {
+            if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("zh") === 0) {
+              utterance.voice = voices[i];
+              break;
+            }
+          }
+          function finish() {
+            if (currentUtterance !== utterance) return;
+            speaking = false;
+            currentUtterance = null;
+            setVoiceUI();
+          }
+          utterance.onend = finish;
+          utterance.onerror = finish;
+          window.speechSynthesis.cancel();
+          currentUtterance = utterance;
+          speaking = true;
+          setVoiceUI();
+          window.speechSynthesis.speak(utterance);
+          if (window.speechSynthesis.resume) window.speechSynthesis.resume();
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden && speaking) stopSpeaking();
+        });
 
         function renderOrganic() {
           $("chickenVal").textContent = fmt(state.chicken);
