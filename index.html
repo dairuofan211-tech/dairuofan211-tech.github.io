@@ -1380,7 +1380,7 @@
         if (savedState && savedState.bigText) document.documentElement.classList.add("big-text");
       } catch (e) {}
     </script>
-  </head>
+  <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f0442e"><link rel="apple-touch-icon" href="icon.svg"></head>
   <body>
     <div class="awning" aria-hidden="true"></div>
     <div class="wrap">
@@ -3735,5 +3735,9 @@
         renderResults();
       })();
     </script>
-  </body>
+  <script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+function offTip(){var d=document.getElementById('off-tip');if(!d){d=document.createElement('div');d.id='off-tip';d.textContent='现在没网，施肥计算照常能用，AI需要联网';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:9999;background:#26351f;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.25)';document.body.appendChild(d)}d.style.display=navigator.onLine?'none':'block'}
+window.addEventListener('online',offTip);window.addEventListener('offline',offTip);window.addEventListener('load',offTip);
+</script></body>
 </html>

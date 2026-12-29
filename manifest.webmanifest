@@ -1,0 +1,1 @@
+{"name": "番茄施肥助手", "short_name": "番茄施肥", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#ffe45c", "theme_color": "#f0442e", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
