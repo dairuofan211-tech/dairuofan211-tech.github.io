@@ -2801,7 +2801,7 @@
 
         /* ---------------- AI helper (preset relay, overridable in settings; no built-in key) ---------------- */
         var AI_ENDPOINT_KEY = "tomato-ai-endpoint";
-        var AI_ENDPOINT_DEFAULT = "https://tomato-ai.dairuofan211.workers.dev";
+        var AI_ENDPOINT_DEFAULT = "https://tomato-fertilizer.pages.dev/api/ai";
         function aiEndpoint() {
           try { return (localStorage.getItem(AI_ENDPOINT_KEY) || "").trim() || AI_ENDPOINT_DEFAULT; }
           catch (e) { return AI_ENDPOINT_DEFAULT; }
@@ -3735,7 +3735,7 @@
         renderResults();
       })();
     </script>
-  <script>
+  <script>try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);var v=localStorage.getItem(k);if(v&&v.indexOf('tomato-ai.dairuofan211.workers.dev')>-1)localStorage.removeItem(k)}}catch(e){}</script><script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 function offTip(){var d=document.getElementById('off-tip');if(!d){d=document.createElement('div');d.id='off-tip';d.textContent='现在没网，施肥计算照常能用，AI需要联网';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:9999;background:#26351f;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.25)';document.body.appendChild(d)}d.style.display=navigator.onLine?'none':'block'}
 window.addEventListener('online',offTip);window.addEventListener('offline',offTip);window.addEventListener('load',offTip);
