@@ -1090,6 +1090,14 @@
         border: 2.5px solid var(--ink); border-radius: 16px;
         box-shadow: 3px 3px 0 rgba(38,53,31,.9); background: #fff2c8;
       }
+      /* The diagnosis card is a full-length image: scroll inside the
+         preview instead of stretching the whole page. */
+      .share-preview-scroll {
+        max-height: 72vh; overflow-y: auto; overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch; border-radius: 16px;
+        padding: 0 4px 4px 0;
+      }
+      .share-preview-scroll img { background: #dceffd; }
       .share-actions { margin-top: 13px; }
       .share-actions.single { grid-template-columns: 1fr; }
       .share-save {
@@ -1424,12 +1432,14 @@
             <b>AI诊断卡</b>
             <button type="button" class="share-close" id="diagClose">关闭</button>
           </div>
-          <img id="diagImg" alt="生成的AI诊断卡预览，含照片和诊断结论" />
+          <div class="share-preview-scroll">
+            <img id="diagImg" alt="生成的AI诊断卡完整长图预览，含照片和全部诊断结论" />
+          </div>
           <div class="btn-row share-actions">
             <a class="btn btn-yellow share-save" id="diagSave" href="#" download="番茄AI诊断卡.png">保存图片</a>
             <button type="button" class="btn btn-white" id="diagShare">分享给朋友</button>
           </div>
-          <p class="share-note">也可以长按图片保存，下次拍照时对比叶子有没有好转。</p>
+          <p class="share-note">这是含全部诊断内容的完整长图，在框里上下滑动就能看完；也可以长按图片保存，下次拍照时对比叶子有没有好转。</p>
         </div>
 
         <p class="ai-sub-title chat" style="margin-top:20px">问问AI</p>
@@ -2589,7 +2599,8 @@
         });
 
         /* ---------------- share poster + AI diagnosis card (Canvas) ----------------
-           Both images are drawn locally at 750x1100 in the summer-market
+           Both images are drawn locally at 750 wide (poster 750x1100,
+           diagnosis card as tall as the full text needs) in the summer-market
            style (red-white awning, thick ink borders, sticker pills) and
            shown as an in-page preview with save / system-share actions.
            No formulas or coefficients are printed on either image. */
@@ -2690,34 +2701,6 @@
           ctx.fillText(text, 0, 2);
           ctx.restore();
           return w;
-        }
-        /* Wrap Chinese text character by character; keeps paragraph breaks. */
-        function wrapLines(ctx, text, maxWidth, maxLines) {
-          var lines = [];
-          String(text).split(/\n+/).forEach(function (para) {
-            para = para.trim();
-            if (!para) return;
-            var line = "";
-            for (var i = 0; i < para.length; i++) {
-              var ch = para.charAt(i);
-              if (line && ctx.measureText(line + ch).width > maxWidth) {
-                lines.push(line);
-                line = ch === " " ? "" : ch;
-              } else {
-                line += ch;
-              }
-            }
-            if (line.trim()) lines.push(line.trim());
-          });
-          if (maxLines && lines.length > maxLines) {
-            lines = lines.slice(0, maxLines);
-            var last = lines[maxLines - 1];
-            while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) {
-              last = last.slice(0, -1);
-            }
-            lines[maxLines - 1] = last + "…";
-          }
-          return lines;
         }
         /* Cover-crop an image into a box (like CSS object-fit: cover). */
         function drawCover(ctx, img, x, y, w, h) {
@@ -2886,21 +2869,90 @@
           toast("海报生成好啦，可以保存或分享");
         });
 
-        /* ----- diagnosis card: photo + conclusion summary ----- */
+        /* ----- diagnosis card: photo + full conclusion as a long image ----- */
+        /* Strip markdown symbols but keep paragraph breaks and numbering. */
         function cleanDiagnosis(text) {
           return String(text || "")
-            .replace(/\*\*/g, "")
-            .replace(/`/g, "")
+            .replace(/\r\n?/g, "\n")
+            .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+            .replace(/\*\*([^*]+)\*\*/g, "$1")
+            .replace(/\*([^*]+)\*/g, "$1")
+            .replace(/__([^_]+)__/g, "$1")
+            .replace(/`+/g, "")
             .replace(/^#{1,6}\s*/gm, "")
-            .replace(/^\s*[-•]\s*/gm, "")
+            .replace(/^\s*[-•·]\s+/gm, "• ")
+            .replace(/[ \t]+/g, " ")
+            .replace(/\n{3,}/g, "\n\n")
             .trim();
         }
+        /* Wrap the full diagnosis character by character. Paragraph breaks
+           become a small gap, numbered / bulleted items get a hanging
+           indent, and short heading lines (ending in ：) are flagged so
+           they can be drawn bold. Nothing is truncated. */
+        function wrapDiagLines(ctx, text, maxWidth, fontSize) {
+          var lines = [];
+          var pendingGap = 0;
+          String(text).split("\n").forEach(function (raw) {
+            var para = raw.trim();
+            if (!para) { if (lines.length) pendingGap = Math.round(fontSize * 0.55); return; }
+            var heading = para.length <= 22 && /[：:]$/.test(para);
+            setFont(ctx, heading ? 900 : 600, fontSize);
+            var prefix = para.match(/^(\d+[.、)]\s*|•\s*)/);
+            var indent = prefix
+              ? Math.min(Math.round(ctx.measureText(prefix[0]).width), 64) : 0;
+            var line = "", first = true;
+            function pushLine() {
+              lines.push({
+                text: line, indent: first ? 0 : indent,
+                gap: lines.length ? pendingGap : 0, heading: heading
+              });
+              pendingGap = 0;
+              first = false;
+              line = "";
+            }
+            for (var i = 0; i < para.length; i++) {
+              var ch = para.charAt(i);
+              var limit = maxWidth - (first ? 0 : indent);
+              /* Closing punctuation stays with the previous line. */
+              var noBreakBefore = "，。；：、！？）】》%".indexOf(ch) >= 0;
+              if (line && !noBreakBefore &&
+                  ctx.measureText(line + ch).width > limit) {
+                pushLine();
+                if (ch === " ") continue;
+              }
+              line += ch;
+            }
+            if (line.trim()) pushLine();
+            pendingGap = Math.round(fontSize * 0.28);
+          });
+          return lines;
+        }
         function drawDiagCard(photoImg) {
-          var W = 750, H = 1100;
+          var W = 750;
+          var stage = STAGES[state.stage];
+          var fullText = cleanDiagnosis(aiDiagnosisText) || "暂无诊断内容";
+
+          /* Measure first: canvas height grows with the full text.
+             Very long diagnoses shrink the font to stay within ~6000px;
+             the text itself is never cut. */
+          var measure = document.createElement("canvas").getContext("2d");
+          var fontSizes = [27, 25, 23, 21, 19, 17];
+          var fontSize = fontSizes[0], lines = [], lineHeight = 0, textH = 0, H = 0;
+          var cardTop = 590, footerH = 148;
+          for (var s = 0; s < fontSizes.length; s++) {
+            fontSize = fontSizes[s];
+            lineHeight = Math.round(fontSize * 1.42);
+            lines = wrapDiagLines(measure, fullText, 596, fontSize);
+            textH = lines.reduce(function (sum, l) { return sum + l.gap + lineHeight; }, 0);
+            /* card: title band 74 + text + bottom padding 34 */
+            H = Math.max(1100, cardTop + 74 + textH + 34 + footerH);
+            if (H <= 6000) break;
+          }
+          var cardH = H - footerH - cardTop;
+
           var canvas = document.createElement("canvas");
           canvas.width = W; canvas.height = H;
           var ctx = canvas.getContext("2d");
-          var stage = STAGES[state.stage];
 
           ctx.fillStyle = "#dceffd";
           ctx.fillRect(0, 0, W, H);
@@ -2914,7 +2966,7 @@
           ctx.fillText("AI诊断卡", 44, 150);
           drawPill(ctx, 486, 96, "番茄施肥助手", SUNNY, INK, 26, 2);
 
-          /* User photo, cover-cropped into the top half. */
+          /* User photo at the top. */
           var px = 40, py = 182, pw = 670, ph = 320;
           roundRectPath(ctx, px + 7, py + 7, pw, ph, 26);
           ctx.fillStyle = "rgba(38,53,31,.9)";
@@ -2944,28 +2996,27 @@
           var metaW = ctx.measureText(meta).width + 56;
           drawPill(ctx, (W - metaW) / 2, 520, meta, SUNNY, INK, 28, -1);
 
-          /* Conclusion summary: first ~200 characters, wrapped. */
-          drawCard(ctx, 40, 590, 670, 380, 26, "#ffffff");
+          /* Full conclusion, every line drawn. */
+          drawCard(ctx, 40, cardTop, 670, cardH, 26, "#ffffff");
           ctx.textAlign = "left";
           setFont(ctx, 900, 32);
           ctx.fillStyle = "#1f7a8c";
-          ctx.fillText("诊断结论", 72, 646);
-          var summary = cleanDiagnosis(aiDiagnosisText);
-          if (summary.length > 200) summary = summary.slice(0, 200);
-          setFont(ctx, 600, 27);
-          ctx.fillStyle = INK;
-          var lines = wrapLines(ctx, summary, 606, 8);
-          lines.forEach(function (line, i) {
-            ctx.fillText(line, 72, 692 + i * 36);
+          ctx.fillText("诊断结论（全文）", 72, cardTop + 56);
+          var y = cardTop + 74;
+          lines.forEach(function (line) {
+            y += line.gap + lineHeight;
+            setFont(ctx, line.heading ? 900 : 600, fontSize);
+            ctx.fillStyle = line.heading ? "#1f7a8c" : INK;
+            ctx.fillText(line.text, 72 + line.indent, y - Math.round(fontSize * 0.28));
           });
 
           ctx.textAlign = "center";
           setFont(ctx, 700, 25);
           ctx.fillStyle = "rgba(38,53,31,.78)";
-          ctx.fillText("AI建议仅供参考，严重病害请找当地农技人员", W / 2, 1014);
+          ctx.fillText("AI建议仅供参考，严重病害请找当地农技人员", W / 2, H - 94);
           ctx.fillStyle = TOMATO_DARK;
           fitFont(ctx, "dairuofan211-tech.github.io", 900, 30, 640);
-          ctx.fillText("dairuofan211-tech.github.io", W / 2, 1052);
+          ctx.fillText("dairuofan211-tech.github.io", W / 2, H - 56);
           drawBottomStripe(ctx, W, 30, H);
           return canvas;
         }
@@ -2976,10 +3027,13 @@
           var original = btn.textContent;
           btn.textContent = "生成中…";
           function finish(photoImg) {
-            presentShareImage("diag", drawDiagCard(photoImg), "番茄AI诊断卡.png");
+            var card = drawDiagCard(photoImg);
+            presentShareImage("diag", card, "番茄AI诊断卡.png");
             btn.disabled = false;
             btn.textContent = original;
-            toast("诊断卡生成好啦，可以保存或分享");
+            toast(card.height > 1100
+              ? "完整长图生成好啦，上下滑动可看全文"
+              : "诊断卡生成好啦，可以保存或分享");
           }
           if (!aiPhotoDataUrl) { finish(null); return; }
           var img = new Image();
