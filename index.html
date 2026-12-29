@@ -1111,6 +1111,145 @@
       html.big-text .share-close { font-size: 15px; padding: 8px 17px; }
       html.big-text .share-note { font-size: 15.5px; }
 
+
+      /* ---------- plan / AI / my enrichment ---------- */
+      .plan-date-row { display:flex; gap:9px; align-items:stretch; margin-bottom:12px; }
+      .plan-date-row input[type="date"] {
+        flex:1; min-width:0; font:inherit; font-size:16px; font-weight:800; color:var(--ink);
+        padding:11px 12px; border:2px solid var(--ink); border-radius:14px; background:#fff;
+      }
+      .plan-date-row input[type="date"]:focus { outline:3px solid var(--yellow); }
+      .today-btn { flex:none; padding:11px 14px; font-size:14.5px; }
+      .next-fert {
+        background:var(--green); color:#fff; border:2px solid var(--ink); border-radius:16px;
+        box-shadow:3px 3px 0 rgba(38,53,31,.9); padding:12px 15px; margin-bottom:14px;
+        font-size:15.5px; font-weight:900; line-height:1.55;
+      }
+      .next-fert small { display:block; font-size:13px; font-weight:700; opacity:.92; }
+      .cal-list { display:flex; flex-direction:column; gap:9px; }
+      .cal-row {
+        display:grid; grid-template-columns:78px 1fr; gap:11px; align-items:start;
+        background:#fff; border:2px solid rgba(38,53,31,.4); border-radius:16px; padding:11px 12px;
+      }
+      .cal-row.next { border-color:var(--ink); background:#e7f4da; box-shadow:3px 3px 0 rgba(38,53,31,.9); }
+      .cal-row.past { opacity:.62; }
+      .cal-date {
+        text-align:center; font-size:13px; font-weight:900; line-height:1.35;
+        background:var(--yellow); border:1.5px solid var(--ink); border-radius:12px; padding:7px 2px;
+        transform:rotate(-1.5deg); font-variant-numeric:tabular-nums;
+      }
+      .cal-row:nth-child(2) .cal-date { background:#bfe3a8; }
+      .cal-row:nth-child(3) .cal-date { background:#a8d8f0; }
+      .cal-row:nth-child(4) .cal-date { background:#ffc98a; }
+      .cal-row:nth-child(5) .cal-date { background:#ffb59f; }
+      .cal-row:nth-child(6) .cal-date { background:#f3c6dd; }
+      .cal-date small { display:block; font-size:11.5px; font-weight:800; opacity:.75; }
+      .cal-main b { font-size:15.5px; font-weight:900; }
+      .cal-next-tag {
+        display:inline-block; margin-left:7px; vertical-align:1px;
+        background:var(--red); color:#fff; font-size:11.5px; font-weight:900;
+        border:1.5px solid var(--ink); border-radius:999px; padding:1px 8px; transform:rotate(-2deg);
+      }
+      .cal-amounts { display:flex; flex-wrap:wrap; gap:5px 12px; margin-top:4px;
+        font-size:13.5px; font-weight:700; font-variant-numeric:tabular-nums; }
+      .cal-note, .section-note { margin:11px 2px 0; font-size:13px; font-weight:700; opacity:.75; line-height:1.6; }
+      .feed-rows { display:flex; flex-direction:column; gap:9px; margin:4px 0 12px; }
+      .feed-row {
+        display:flex; justify-content:space-between; align-items:center; gap:12px;
+        background:#fff; border:2px solid rgba(38,53,31,.4); border-radius:14px; padding:10px 14px;
+      }
+      .feed-row .feed-name { font-size:15.5px; font-weight:900; display:flex; align-items:center; gap:8px; }
+      .feed-row .feed-name::before { content:""; flex:none; width:10px; height:10px; border-radius:50%;
+        border:1.5px solid var(--ink); background:var(--dot,var(--red)); }
+      .feed-row:nth-child(1){--dot:#3d8b37}.feed-row:nth-child(2){--dot:#e8a812}.feed-row:nth-child(3){--dot:#f0442e}
+      .feed-row .feed-kg { font-size:19px; font-weight:900; font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .feed-row .feed-kg small { font-size:12.5px; font-weight:800; opacity:.65; }
+      .stage-feed-note { margin:0; font-size:14.5px; font-weight:700; line-height:1.65;
+        background:#fff; border:2px dashed rgba(38,53,31,.5); border-radius:14px; padding:11px 14px; }
+      .eco-lead { margin:0 0 12px; font-size:15px; font-weight:700; line-height:1.7; }
+      .eco-lead b { color:var(--green-dark); }
+      .eco-rows { display:flex; flex-direction:column; gap:9px; }
+      .eco-row { display:flex; gap:11px; align-items:flex-start; background:#fff;
+        border:2px solid rgba(38,53,31,.4); border-radius:14px; padding:11px 13px;
+        font-size:14.5px; font-weight:600; line-height:1.6; }
+      .eco-row b { font-weight:900; }
+      .eco-tag { flex:none; font-size:12px; font-weight:900; color:#fff; background:var(--green);
+        border:1.5px solid var(--ink); border-radius:999px; padding:2px 10px; margin-top:2px; white-space:nowrap; }
+      .eco-row:nth-child(2) .eco-tag { background:#e8a812; color:var(--ink); }
+      .eco-row:nth-child(3) .eco-tag { background:var(--teal); }
+      .photo-tips { display:flex; flex-direction:column; gap:10px; }
+      .photo-tip { display:flex; gap:12px; align-items:flex-start; background:#fff;
+        border:2px solid rgba(38,53,31,.4); border-radius:14px; padding:11px 13px;
+        font-size:14.5px; font-weight:600; line-height:1.6; }
+      .photo-tip b { font-weight:900; }
+      .photo-tip .tip-num { flex:none; width:28px; height:28px; display:grid; place-items:center;
+        background:var(--red); color:#fff; font-size:15px; font-weight:900;
+        border:2px solid var(--ink); border-radius:50%; transform:rotate(-4deg); }
+      .photo-tip:nth-child(2) .tip-num { background:#f2b705; color:var(--ink); }
+      .photo-tip:nth-child(3) .tip-num { background:var(--green); }
+      .ask-ai-btn { width:100%; margin-top:12px; background:var(--teal); color:#fff; }
+      .diag-full { display:none; margin-top:9px; padding-top:9px; border-top:1.5px dashed rgba(38,53,31,.4);
+        font-size:14px; font-weight:600; line-height:1.7; white-space:pre-wrap; word-break:break-word; }
+      .record.open .diag-full { display:block; animation:fadeSlide .25s ease; }
+      .diag-summary { font-size:14px; font-weight:700; line-height:1.65; margin-top:5px; }
+      .diag-actions { display:flex; gap:8px; margin-top:10px; }
+      .diag-toggle {
+        appearance:none; cursor:pointer; font:inherit; font-size:13px; font-weight:900;
+        background:var(--yellow); color:var(--ink); border:1.5px solid var(--ink);
+        border-radius:999px; padding:5px 14px; box-shadow:2px 2px 0 rgba(38,53,31,.9);
+      }
+      .diag-toggle:active { transform:translate(1px,1px) scale(.96); box-shadow:1px 1px 0 rgba(38,53,31,.9); }
+      .my-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+      .my-cell { background:#fff; border:2px solid var(--ink); border-radius:16px;
+        box-shadow:3px 3px 0 rgba(38,53,31,.9); padding:12px 8px 10px; text-align:center; }
+      .my-cell:nth-child(1){background:#fff0b3}.my-cell:nth-child(2){background:#dff0d2}
+      .my-cell:nth-child(3){background:#dceffd}.my-cell:nth-child(4){background:#ffd9d0}
+      .my-num { font-size:22px; font-weight:900; line-height:1.15; font-variant-numeric:tabular-nums; }
+      .my-num small { font-size:12.5px; font-weight:800; }
+      .my-label { font-size:12.5px; font-weight:700; opacity:.72; margin-top:3px; }
+      .settings-row { display:flex; align-items:center; justify-content:space-between; gap:12px;
+        padding:12px 0; border-bottom:1.5px dashed rgba(38,53,31,.3); }
+      .settings-row:last-child { border-bottom:none; padding-bottom:2px; }
+      .settings-row:first-of-type { padding-top:2px; }
+      .settings-row .set-text b { font-size:15.5px; font-weight:800; display:block; }
+      .settings-row .set-text span { font-size:12.5px; font-weight:600; opacity:.68; line-height:1.5; }
+      .danger-btn {
+        appearance:none; cursor:pointer; font:inherit; flex:none;
+        font-size:13.5px; font-weight:900; color:var(--red-dark); background:#ffe0d6;
+        border:2px solid var(--ink); border-radius:999px; padding:8px 15px;
+        box-shadow:2px 2px 0 rgba(38,53,31,.9); transition:transform .12s ease, background .15s ease, color .15s ease;
+      }
+      .danger-btn:active { transform:translate(1px,1px) scale(.96); box-shadow:1px 1px 0 rgba(38,53,31,.9); }
+      .danger-btn.armed { background:var(--red); color:#fff; }
+      .about-text { margin:0 0 12px; font-size:15px; font-weight:700; line-height:1.7; }
+      .about-link {
+        display:block; text-align:center; text-decoration:none; word-break:break-all;
+        background:var(--yellow); color:var(--ink); font-size:15.5px; font-weight:900;
+        border:2px solid var(--ink); border-radius:14px; padding:12px 10px;
+        box-shadow:3px 3px 0 rgba(38,53,31,.9);
+      }
+      .about-link:active { transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(38,53,31,.9); }
+      details.faq:nth-child(6) { --faq: #1f7a8c; }
+      details.faq:nth-child(7) { --faq: #b83a6e; }
+      html.big-text .plan-date-row input[type="date"] { font-size:18px; padding:13px; }
+      html.big-text .next-fert { font-size:17.5px; }
+      html.big-text .cal-row { grid-template-columns:88px 1fr; padding:13px; }
+      html.big-text .cal-date { font-size:15px; }
+      html.big-text .cal-main b { font-size:17.5px; }
+      html.big-text .cal-amounts { font-size:15.5px; }
+      html.big-text .feed-row .feed-name { font-size:17.5px; }
+      html.big-text .feed-row .feed-kg { font-size:22px; }
+      html.big-text .stage-feed-note, html.big-text .eco-lead { font-size:17px; line-height:1.75; }
+      html.big-text .eco-row, html.big-text .photo-tip { font-size:16.5px; line-height:1.7; padding:13px 15px; }
+      html.big-text .diag-summary, html.big-text .diag-full { font-size:16px; line-height:1.8; }
+      html.big-text .my-num { font-size:26px; }
+      html.big-text .my-label { font-size:14px; }
+      html.big-text .settings-row .set-text b { font-size:18px; }
+      html.big-text .settings-row .set-text span { font-size:14.5px; }
+      html.big-text .danger-btn { font-size:15.5px; padding:10px 17px; }
+      html.big-text .about-text { font-size:17px; line-height:1.8; }
+      html.big-text .about-link { font-size:17.5px; padding:15px 10px; }
+
       @media (prefers-reduced-motion: reduce) {
         * { transition: none !important; animation: none !important; }
         html { scroll-behavior: auto; }
@@ -1362,6 +1501,25 @@
 
       <!-- Page: 施肥计划 -->
       <div class="tab-page" id="page-plan" role="tabpanel" aria-labelledby="tab-plan">
+      <!-- Current stage feeding card -->
+      <section class="card tint-pink" aria-label="本阶段施肥">
+        <div class="card-head"><h2 id="stageFeedTitle">本阶段施肥</h2><span>跟着阶段变</span></div>
+        <div class="feed-rows" id="stageFeedRows"></div>
+        <p class="stage-feed-note" id="stageFeedNote"></p>
+      </section>
+
+      <!-- Fertilizing calendar -->
+      <section class="card tint-orange" aria-label="施肥日历">
+        <div class="card-head"><h2>施肥日历</h2><span>选定植日期自动排</span></div>
+        <div class="plan-date-row">
+          <input type="date" id="plantDateInput" aria-label="定植日期" />
+          <button type="button" class="btn btn-yellow today-btn" id="plantTodayBtn">定植是今天</button>
+        </div>
+        <div class="next-fert" id="nextFertBox" role="status"></div>
+        <div class="cal-list" id="calList"></div>
+        <p class="cal-note">日期是大概参考，实际看苗情和天气，提前或推后几天都可以；大雨前不要施肥。每次数值会跟着「算一算」的面积和产量一起变。</p>
+      </section>
+
       <!-- Timeline -->
       <section class="card tint-yellow" aria-label="一季施肥安排">
         <div class="card-head"><h2>一季施肥安排</h2><span>点阶段同步切换</span></div>
@@ -1374,6 +1532,18 @@
         <div class="progress-track"><i id="taskProgress"></i></div>
         <div id="taskList"></div>
         <p class="task-cheer" id="taskCheer" hidden>太棒了，这个阶段的事都做完啦，番茄会感谢你的！</p>
+      </section>
+
+      <!-- Saving fertilizer / environment -->
+      <section class="card tint-green" aria-label="节肥环保小账">
+        <div class="card-head"><h2>节肥环保小账</h2><span>少浪费，土和水都受益</span></div>
+        <p class="eco-lead" id="ecoLead"></p>
+        <div class="eco-rows">
+          <div class="eco-row"><span class="eco-tag">按量施</span><span><b>不多施。</b>肥施多了番茄吸收不了，多余的氮容易随雨水、浇水流走，既浪费钱，也会让沟渠和地下水里的氮变多。</span></div>
+          <div class="eco-row"><span class="eco-tag">分次施</span><span><b>少量多次。</b>把一季的肥拆到基肥和几次追肥里，苗需要时再给，根系吸收得更充分，留在土里被冲走的机会就少。</span></div>
+          <div class="eco-row"><span class="eco-tag">有机肥</span><span><b>先抵扣再补。</b>鸡粪、厩肥里的养分先算进去，化肥只补不够的那部分，土壤也越养越松软。</span></div>
+        </div>
+        <p class="section-note">科学施肥不是少施肥，而是施得准：产量不打折，肥料不白花，土和水也少一份负担。</p>
       </section>
 
       <!-- Tips -->
@@ -1400,6 +1570,16 @@
           <span class="symptom-photo-tag" id="symptomPhotoTag">叶子发黄</span>
         </div>
         <div class="symptom-panel" id="symptomPanel"></div>
+      </section>
+
+      <!-- Photo tips -->
+      <section class="card tint-yellow" aria-label="拍照小技巧">
+        <div class="card-head"><h2>拍照小技巧</h2><span>拍清楚，AI看得准</span></div>
+        <div class="photo-tips">
+          <div class="photo-tip"><span class="tip-num">1</span><span><b>凑近拍一张特写。</b>让发黄的叶子或出问题的果子占满画面，别离太远只拍到一片绿。</span></div>
+          <div class="photo-tip"><span class="tip-num">2</span><span><b>光线要亮、别逆光。</b>白天在大棚里拍，避开强光直射和阴影，叶子颜色才看得真。</span></div>
+          <div class="photo-tip"><span class="tip-num">3</span><span><b>再补一张整株照。</b>退后一步拍整棵苗，AI能看出是局部问题还是整株都受影响。</span></div>
+        </div>
       </section>
 
       <!-- AI helper: photo diagnosis + chat, via a user-configured relay -->
@@ -1450,6 +1630,9 @@
           <button type="button" class="chip">叶子发黄怎么办</button>
           <button type="button" class="chip">什么时候追钾肥</button>
           <button type="button" class="chip">复合肥怎么选</button>
+          <button type="button" class="chip">果子裂了怎么办</button>
+          <button type="button" class="chip">下雨前能追肥吗</button>
+          <button type="button" class="chip">果底发黑是怎么回事</button>
         </div>
         <div class="ai-input-row">
           <input type="text" id="aiChatInput" placeholder="打字问问，比如：果子裂了怎么办" autocomplete="off" />
@@ -1458,14 +1641,45 @@
         <p class="ai-disclaimer">AI建议仅供参考，严重病害请找当地农技人员。</p>
       </section>
 
+      <!-- Diagnosis records -->
+      <section class="card tint-orange" aria-label="诊断记录">
+        <div class="card-head"><h2>诊断记录</h2><span>最多保存5条</span></div>
+        <div id="diagRecordList"></div>
+      </section>
+
       </div>
 
       <!-- Page: 我的 -->
       <div class="tab-page" id="page-my" role="tabpanel" aria-labelledby="tab-my">
-      <section class="card tint-sky" aria-label="我的说明">
-        <div class="card-head"><h2>我的</h2><span>记录和设置</span></div>
-        <p class="my-note">大字版开关在页面顶部，打开后全页的字和底部按钮都会变大。</p>
-        <p class="my-note">在「算一算」里点“保存本次方案”，保存的施肥方案就会出现在这里。</p>
+      <section class="card tint-sky" aria-label="我的概览">
+        <div class="card-head"><h2>我的概览</h2><span>一眼看清</span></div>
+        <div class="my-grid">
+          <div class="my-cell"><div class="my-num" id="myRecordCount">0 <small>条</small></div><div class="my-label">已保存方案</div></div>
+          <div class="my-cell"><div class="my-num" id="myDiagCount">0 <small>次</small></div><div class="my-label">AI诊断记录</div></div>
+          <div class="my-cell"><div class="my-num" id="myArea">1.0 <small>亩</small></div><div class="my-label">当前种植面积</div></div>
+          <div class="my-cell"><div class="my-num" id="myYield">15,000 <small>公斤</small></div><div class="my-label">预计总产量</div></div>
+        </div>
+        <p class="section-note">在「算一算」里点“保存本次方案”，保存的施肥方案就会出现在这里。</p>
+      </section>
+
+      <!-- Settings -->
+      <section class="card tint-yellow" aria-label="设置">
+        <div class="card-head"><h2>设置</h2><span>顺手调一调</span></div>
+        <div class="settings-row">
+          <span class="set-text"><b>大字版</b><span>字更大，按钮更好点，和页面顶部开关同步</span></span>
+          <label class="switch">
+            <input type="checkbox" id="bigTextSwitch2" aria-label="大字版" />
+            <span class="track"></span>
+          </label>
+        </div>
+        <div class="settings-row">
+          <span class="set-text"><b>清空施肥记录</b><span>删掉下面保存的全部方案</span></span>
+          <button type="button" class="danger-btn" id="clearRecordsBtn">清空</button>
+        </div>
+        <div class="settings-row">
+          <span class="set-text"><b>清空诊断记录</b><span>删掉「AI看看」里的全部诊断</span></span>
+          <button type="button" class="danger-btn" id="clearDiagBtn">清空</button>
+        </div>
       </section>
 
       <!-- Records -->
@@ -1493,6 +1707,22 @@
           <summary>施肥后多久浇水？</summary>
           <p>追肥最好结合浇水一起进行，帮助肥料溶解和吸收；大雨前不要施肥，容易被冲走。</p>
         </details>
+        <details class="faq">
+          <summary>下雨天能施肥吗？</summary>
+          <p>不建议。大雨会把肥料冲走，等于白施；小雨或雨后土壤湿润时可以少量追施，但要避开暴雨前。看好天气预报，雨停后再施更稳妥。</p>
+        </details>
+        <details class="faq">
+          <summary>肥料结块还能用吗？</summary>
+          <p>能用。结块多半是受潮，敲碎、碾细后照常施，养分一般不受大影响；但如果已经化成水、变色或有异味，就不要再用了。平时把肥料放在干燥通风处，袋口扎紧。</p>
+        </details>
+      </section>
+
+      <!-- About us -->
+      <section class="card tint-pink" aria-label="关于我们">
+        <div class="card-head"><h2>关于我们</h2><span>助农志愿小分队</span></div>
+        <p class="about-text">我们是助农志愿小分队，把番茄科学施肥做成这个小工具：拖一拖滑杆，就能算出每种肥施多少、什么时候施。希望帮大家少花冤枉钱，番茄长得更好。</p>
+        <a class="about-link" href="https://dairuofan211-tech.github.io" target="_blank" rel="noopener">dairuofan211-tech.github.io</a>
+        <p class="section-note">把链接发给邻居就能打开；在活动现场，也可以扫展板上的二维码进入这个页面。</p>
       </section>
 
       <footer>
@@ -1643,6 +1873,8 @@
           symptom: 0,
           tipIndex: 0,
           records: [],
+          diagRecords: [],
+          plantDate: "",
           bigText: false,
           compoundN: 15, compoundP: 15, compoundK: 15
         };
@@ -1653,6 +1885,8 @@
         } catch (e) {
           for (var k2 in DEFAULTS) state[k2] = DEFAULTS[k2];
         }
+        if (!Array.isArray(state.records)) state.records = [];
+        if (!Array.isArray(state.diagRecords)) state.diagRecords = [];
         function persist() {
           try { localStorage.setItem("tomato-fertilizer-v1", JSON.stringify(state)); } catch (e) {}
         }
@@ -1854,6 +2088,7 @@
           $("photoStageLine").textContent = s.line;
           $("stageAdvice").innerHTML = s.advice;
           renderTasks();
+          renderStageFeed();
         }
         function setStage(key) {
           state.stage = key;
@@ -1907,7 +2142,16 @@
           });
           $("symptomPhotoTag").textContent = s.name;
           $("symptomPanel").innerHTML =
-            "<p><b>可能原因：</b>" + s.cause + "</p><p><b>处理办法：</b>" + s.fix + "</p>";
+            "<p><b>可能原因：</b>" + s.cause + "</p><p><b>处理办法：</b>" + s.fix + "</p>" +
+            '<button type="button" class="btn ask-ai-btn" id="symptomAskBtn">问问AI：' + s.name + "怎么办</button>";
+          $("symptomAskBtn").addEventListener("click", function () {
+            var q = "我家番茄" + s.name + "，可能是什么原因？该怎么处理？";
+            var input = $("aiChatInput");
+            input.value = q;
+            input.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "center" });
+            setTimeout(function () { input.focus(); }, prefersReduced ? 0 : 450);
+            toast("问题已填好，点发送就能问AI");
+          });
         }
 
         function renderTip() {
@@ -1916,6 +2160,7 @@
         }
 
         function renderRecords() {
+          renderMyOverview();
           var list = $("recordList");
           if (!state.records.length) {
             list.innerHTML = '<div class="empty-note">还没有记录。在「算一算」里算好方案后点“保存本次方案”，<br />下次打开还能看到。</div>';
@@ -1980,6 +2225,8 @@
           }).join("");
 
           renderCompound(r);
+          renderPlanExtras(r);
+          renderMyOverview();
           return r;
         }
 
@@ -2205,14 +2452,18 @@
 
         /* ---------------- big-text mode ---------------- */
         var bigTextSwitch = $("bigTextSwitch");
-        bigTextSwitch.checked = !!state.bigText;
-        document.documentElement.classList.toggle("big-text", !!state.bigText);
-        bigTextSwitch.addEventListener("change", function () {
-          state.bigText = bigTextSwitch.checked;
+        var bigTextSwitch2 = $("bigTextSwitch2");
+        function applyBigText(on, announce) {
+          state.bigText = !!on;
+          bigTextSwitch.checked = state.bigText;
+          if (bigTextSwitch2) bigTextSwitch2.checked = state.bigText;
           document.documentElement.classList.toggle("big-text", state.bigText);
           persist();
-          toast(state.bigText ? "大字版已打开" : "已恢复正常字号");
-        });
+          if (announce) toast(state.bigText ? "大字版已打开" : "已恢复正常字号");
+        }
+        applyBigText(!!state.bigText, false);
+        bigTextSwitch.addEventListener("change", function () { applyBigText(bigTextSwitch.checked, true); });
+        if (bigTextSwitch2) bigTextSwitch2.addEventListener("change", function () { applyBigText(bigTextSwitch2.checked, true); });
 
         /* ---------------- voice readout ---------------- */
         var voiceBtn = $("voiceBtn"), voiceBtnText = $("voiceBtnText"),
@@ -2509,6 +2760,7 @@
           if (kind === "ok") {
             aiDiagnosisText = text;
             $("diagCardBtn").hidden = false;
+            saveDiagRecord(text);
           } else {
             if (kind === "error") aiDiagnosisText = "";
             $("diagCardBtn").hidden = true;
@@ -3061,11 +3313,241 @@
           btn.addEventListener("click", function () { showPage(btn.dataset.tab); });
         });
 
+
+        /* ---------------- plan / AI records / my overview ----------------
+           Calendar splits keep each fertilizer's season total: base
+           fertilizer follows the existing split ratios (urea 20%,
+           phosphate 80%, potash 30%), the rest is spread over the
+           top-dressings below. */
+        var SCHEDULE = [
+          { name: "基肥", offset: -7, rel: "定植前约7天", ratios: { urea: 0.20, phos: 0.80, pota: 0.30 } },
+          { name: "提苗肥", offset: 10, rel: "定植后约10天", ratios: { urea: 0.10, phos: 0, pota: 0.05 } },
+          { name: "开花坐果肥", offset: 30, rel: "定植后约30天", ratios: { urea: 0.15, phos: 0.20, pota: 0.10 } },
+          { name: "膨果肥 · 第1次", offset: 50, rel: "定植后约50天", ratios: { urea: 0.25, phos: 0, pota: 0.25 } },
+          { name: "膨果肥 · 第2次", offset: 68, rel: "定植后约68天", ratios: { urea: 0.20, phos: 0, pota: 0.20 } },
+          { name: "采收补肥", offset: 88, rel: "定植后约88天", ratios: { urea: 0.10, phos: 0, pota: 0.10 } }
+        ];
+        var STAGE_FEED = {
+          seedling: {
+            title: "苗期 · 本阶段施肥", ratios: { urea: 0.20, phos: 0.80, pota: 0.30 },
+            note: "以基肥为主：有机肥和大部分磷肥提前施入土壤，尿素、硫酸钾只下小部分。苗期施肥宜轻，别猛喂氮肥烧苗；定植后约10天再少量提苗。"
+          },
+          flower: {
+            title: "开花坐果 · 本阶段施肥", ratios: { urea: 0.15, phos: 0.20, pota: 0.10 },
+            note: "稳住花果：氮肥别多，太多容易徒长落花；磷肥把剩下的补上，钾肥开始跟上。结合浇水施，保持通风授粉。"
+          },
+          fruit: {
+            title: "膨果期 · 本阶段施肥", ratios: { urea: 0.45, phos: 0, pota: 0.45 },
+            note: "钾肥是主角，分两次追施（上表是两次合计）。果实膨大和着色都靠钾，结合浇水少量多次，水分保持均匀。"
+          },
+          harvest: {
+            title: "采收期 · 本阶段施肥", ratios: { urea: 0.10, phos: 0, pota: 0.10 },
+            note: "少量多次补肥，维持叶片功能、延长采收。采一批果补一点，别一次下重肥；及时摘除病果。"
+          }
+        };
+        function parsePlantDate() {
+          var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(state.plantDate || "");
+          if (!m) return null;
+          var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+          return isNaN(d.getTime()) ? null : d;
+        }
+        function addDays(d, n) {
+          var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+          x.setDate(x.getDate() + n);
+          return x;
+        }
+        function fmtDateCN(d) {
+          var week = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][d.getDay()];
+          return (d.getMonth() + 1) + "月" + d.getDate() + "日<small>" + week + "</small>";
+        }
+        function fertAmountsText(r, ratios) {
+          return FERTS.filter(function (f) { return ratios[f.key] > 0; })
+            .map(function (f) {
+              return "<span>" + f.name + " <b>" + fmt1(r.total[f.key] * ratios[f.key]) + "公斤</b></span>";
+            }).join("");
+        }
+        function renderStageFeed() {
+          var box = $("stageFeedRows");
+          if (!box) return;
+          var feed = STAGE_FEED[state.stage] || STAGE_FEED.fruit;
+          var r = calculate();
+          $("stageFeedTitle").textContent = feed.title;
+          box.innerHTML = FERTS.map(function (f) {
+            var kg = r.total[f.key] * (feed.ratios[f.key] || 0);
+            return '<div class="feed-row"><span class="feed-name">' + f.name + "</span>" +
+              '<span class="feed-kg">' + (kg > 0.05 ? fmt1(kg) + " <small>公斤</small>" : "本阶段不用") + "</span></div>";
+          }).join("");
+          $("stageFeedNote").textContent = feed.note +
+            "（按当前 " + Number(state.area).toFixed(1) + " 亩计算，点「算一算」改面积会跟着变。）";
+        }
+        function renderPlanExtras(r) {
+          r = r || calculate();
+          renderStageFeed();
+          /* Eco lead uses only the current season total, no invented savings. */
+          var total = r.total.urea + r.total.phos + r.total.pota;
+          $("ecoLead").innerHTML = "这一季化肥一共约 <b>" + fmt1(total) + " 公斤</b>，拆成基肥加几次追肥慢慢给" +
+            (state.organicOn ? "，鸡粪、厩肥的养分已经先抵扣过了" : "") +
+            "。施得准，番茄吃得饱，肥料也少被雨水冲走。";
+          /* Calendar */
+          var plant = parsePlantDate();
+          var today = new Date();
+          today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+          var nextIdx = -1, nextDays = null;
+          var rows = SCHEDULE.map(function (ev, i) {
+            var date = plant ? addDays(plant, ev.offset) : null;
+            var diff = date ? Math.round((date - today) / 86400000) : null;
+            if (diff !== null && diff >= 0 && nextIdx < 0) { nextIdx = i; nextDays = diff; }
+            return { ev: ev, date: date, diff: diff };
+          });
+          var banner = $("nextFertBox");
+          if (!plant) {
+            banner.innerHTML = "先选定植日期，我帮你把每次施肥排到具体日子。" +
+              "<small>还没定植也可以先选计划定植的那天，之后随时能改。</small>";
+          } else if (nextIdx < 0) {
+            banner.innerHTML = "这一季排的施肥都到日子啦。" +
+              "<small>采收期看苗情少量补肥即可；新一季种下后，改一下定植日期重新排。</small>";
+          } else {
+            var nx = rows[nextIdx];
+            var when = nextDays === 0 ? "就是今天" : nextDays === 1 ? "就在明天" : "还有 " + nextDays + " 天";
+            banner.innerHTML = "下一次施肥：" + nx.ev.name + "，" + when + "。" +
+              "<small>" + (nx.date.getMonth() + 1) + "月" + nx.date.getDate() + "日 · " +
+              FERTS.filter(function (f) { return nx.ev.ratios[f.key] > 0; })
+                .map(function (f) { return f.name + " " + fmt1(r.total[f.key] * nx.ev.ratios[f.key]) + "公斤"; })
+                .join("，") + "</small>";
+          }
+          $("calList").innerHTML = rows.map(function (row, i) {
+            var cls = "cal-row" + (i === nextIdx ? " next" : "") +
+              (row.diff !== null && row.diff < 0 ? " past" : "");
+            var dateHtml = row.date ? fmtDateCN(row.date)
+              : row.ev.rel.replace("约", "<small>约") + "</small>";
+            return '<div class="' + cls + '">' +
+              '<div class="cal-date">' + dateHtml + "</div>" +
+              '<div class="cal-main"><b>' + row.ev.name + "</b>" +
+              (i === nextIdx ? '<span class="cal-next-tag">下一次</span>' : "") +
+              '<div class="cal-amounts">' + fertAmountsText(r, row.ev.ratios) + "</div></div></div>";
+          }).join("");
+        }
+        var plantDateInput = $("plantDateInput");
+        plantDateInput.value = state.plantDate || "";
+        plantDateInput.addEventListener("change", function () {
+          state.plantDate = plantDateInput.value || "";
+          persist();
+          renderPlanExtras();
+          if (state.plantDate) toast("施肥日历排好啦");
+        });
+        $("plantTodayBtn").addEventListener("click", function () {
+          var now = new Date();
+          state.plantDate = now.getFullYear() + "-" +
+            String(now.getMonth() + 1).padStart(2, "0") + "-" +
+            String(now.getDate()).padStart(2, "0");
+          plantDateInput.value = state.plantDate;
+          persist();
+          renderPlanExtras();
+          toast("已按今天定植排好日历");
+        });
+
+        function renderDiagRecords() {
+          var list = $("diagRecordList");
+          if (!list) return;
+          renderMyOverview();
+          if (!state.diagRecords.length) {
+            list.innerHTML = '<div class="empty-note">还没有诊断记录。拍一张叶子或果子的照片让AI看看，<br />结论会自动存到这里，下次能对比有没有好转。</div>';
+            return;
+          }
+          list.innerHTML = "";
+          state.diagRecords.forEach(function (rec, i) {
+            var div = document.createElement("div");
+            div.className = "record";
+            var top = document.createElement("div");
+            top.className = "record-top";
+            var date = document.createElement("span");
+            date.className = "record-date";
+            date.textContent = rec.date + " · " + rec.stage;
+            var del = document.createElement("button");
+            del.type = "button"; del.className = "record-del"; del.textContent = "删除";
+            del.addEventListener("click", function () {
+              state.diagRecords.splice(i, 1);
+              persist(); renderDiagRecords();
+              toast("诊断记录已删除");
+            });
+            top.appendChild(date); top.appendChild(del);
+            var summary = document.createElement("div");
+            summary.className = "diag-summary";
+            summary.textContent = rec.summary + (rec.text.length > 60 ? "…" : "");
+            var full = document.createElement("div");
+            full.className = "diag-full";
+            full.textContent = rec.text;
+            var actions = document.createElement("div");
+            actions.className = "diag-actions";
+            var toggle = document.createElement("button");
+            toggle.type = "button"; toggle.className = "diag-toggle"; toggle.textContent = "看全文";
+            toggle.addEventListener("click", function () {
+              var open = div.classList.toggle("open");
+              toggle.textContent = open ? "收起" : "看全文";
+            });
+            actions.appendChild(toggle);
+            div.appendChild(top); div.appendChild(summary);
+            div.appendChild(full); div.appendChild(actions);
+            list.appendChild(div);
+          });
+        }
+        function saveDiagRecord(text) {
+          var clean = String(text || "").replace(/\s+/g, " ").trim();
+          if (!clean) return;
+          var now = new Date();
+          state.diagRecords.unshift({
+            date: now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") +
+              "-" + String(now.getDate()).padStart(2, "0"),
+            stage: STAGES[state.stage].name,
+            summary: clean.slice(0, 60),
+            text: String(text)
+          });
+          state.diagRecords = state.diagRecords.slice(0, 5);
+          persist();
+          renderDiagRecords();
+        }
+        function renderMyOverview() {
+          if (!$("myRecordCount")) return;
+          $("myRecordCount").innerHTML = state.records.length + " <small>条</small>";
+          $("myDiagCount").innerHTML = state.diagRecords.length + " <small>次</small>";
+          $("myArea").innerHTML = Number(state.area).toFixed(1) + " <small>亩</small>";
+          $("myYield").innerHTML = fmt(Math.round(state.area * state.yieldPerMu)) + " <small>公斤</small>";
+        }
+        /* Clear buttons: first tap arms, second tap confirms (no popups). */
+        function bindClear(btnId, isEmpty, doClear, emptyMsg, doneMsg) {
+          var btn = $(btnId), timer = null;
+          btn.addEventListener("click", function () {
+            if (isEmpty()) { toast(emptyMsg); return; }
+            if (!btn.classList.contains("armed")) {
+              btn.classList.add("armed");
+              btn.textContent = "确定清空？再点一次";
+              clearTimeout(timer);
+              timer = setTimeout(function () {
+                btn.classList.remove("armed"); btn.textContent = "清空";
+              }, 3500);
+              return;
+            }
+            clearTimeout(timer);
+            btn.classList.remove("armed"); btn.textContent = "清空";
+            doClear();
+            toast(doneMsg);
+          });
+        }
+        bindClear("clearRecordsBtn",
+          function () { return !state.records.length; },
+          function () { state.records = []; persist(); renderRecords(); },
+          "还没有施肥记录，不用清空", "施肥记录已清空");
+        bindClear("clearDiagBtn",
+          function () { return !state.diagRecords.length; },
+          function () { state.diagRecords = []; persist(); renderDiagRecords(); },
+          "还没有诊断记录，不用清空", "诊断记录已清空");
+
         /* ---------------- init ---------------- */
         renderStage();
         renderSymptoms();
         renderTip();
         renderRecords();
+        renderDiagRecords();
         renderResults();
       })();
     </script>
