@@ -1060,6 +1060,49 @@
       html.big-text .toast { bottom: calc(72px + var(--safe-bottom)); }
       html.big-text .to-top { bottom: calc(70px + var(--safe-bottom)); }
 
+      /* ---------- share poster / AI diagnosis card ---------- */
+      .poster-btn {
+        width: 100%; margin-top: 12px;
+        background: var(--green); color: #fff;
+      }
+      .diag-card-btn { width: 100%; margin-top: 12px; }
+      .poster-btn[hidden], .diag-card-btn[hidden], .share-preview[hidden] { display: none; }
+      .share-preview {
+        margin-top: 14px; background: #fff;
+        border: 2px dashed rgba(38,53,31,.55); border-radius: 18px;
+        padding: 14px; animation: fadeSlide .3s ease;
+      }
+      .share-preview-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        margin-bottom: 11px;
+      }
+      .share-preview-head b { font-size: 16px; font-weight: 900; }
+      .share-close {
+        appearance: none; cursor: pointer; font: inherit; flex: none;
+        font-size: 13px; font-weight: 900; color: var(--ink);
+        background: #ffe0d6; border: 1.5px solid var(--ink); border-radius: 999px;
+        padding: 5px 14px; box-shadow: 2px 2px 0 rgba(38,53,31,.9);
+        transition: transform .12s ease, box-shadow .12s ease;
+      }
+      .share-close:active { transform: translate(1px,1px) scale(.96); box-shadow: 1px 1px 0 rgba(38,53,31,.9); }
+      .share-preview img {
+        display: block; width: 100%; height: auto;
+        border: 2.5px solid var(--ink); border-radius: 16px;
+        box-shadow: 3px 3px 0 rgba(38,53,31,.9); background: #fff2c8;
+      }
+      .share-actions { margin-top: 13px; }
+      .share-actions.single { grid-template-columns: 1fr; }
+      .share-save {
+        display: block; text-align: center; text-decoration: none; box-sizing: border-box;
+      }
+      .share-note {
+        margin: 10px 2px 0; font-size: 13px; font-weight: 700;
+        opacity: .72; text-align: center; line-height: 1.55;
+      }
+      html.big-text .share-preview-head b { font-size: 19px; }
+      html.big-text .share-close { font-size: 15px; padding: 8px 17px; }
+      html.big-text .share-note { font-size: 15.5px; }
+
       @media (prefers-reduced-motion: reduce) {
         * { transition: none !important; animation: none !important; }
         html { scroll-behavior: auto; }
@@ -1290,6 +1333,19 @@
           <button type="button" class="btn btn-yellow" id="copyShopBtn">复制买肥清单</button>
           <button type="button" class="btn btn-white" id="saveBtn">保存本次方案</button>
         </div>
+        <button type="button" class="btn poster-btn" id="posterBtn">生成分享海报</button>
+        <div class="share-preview" id="posterPreview" hidden>
+          <div class="share-preview-head">
+            <b>分享海报</b>
+            <button type="button" class="share-close" id="posterClose">关闭</button>
+          </div>
+          <img id="posterImg" alt="生成的番茄施肥单分享海报预览" />
+          <div class="btn-row share-actions">
+            <a class="btn btn-yellow share-save" id="posterSave" href="#" download="番茄施肥单.png">保存图片</a>
+            <button type="button" class="btn btn-white" id="posterShare">分享给朋友</button>
+          </div>
+          <p class="share-note">也可以长按图片保存，再发到微信群或打印贴在大棚墙上。</p>
+        </div>
       </section>
 
       <button type="button" class="btn btn-red" id="copyPlanBtn">复制施肥单</button>
@@ -1362,6 +1418,19 @@
         </div>
         <button type="button" class="btn btn-red ai-diagnose-btn" id="aiDiagnoseBtn" hidden>开始诊断</button>
         <div class="ai-result" id="aiDiagnoseResult" role="status" hidden></div>
+        <button type="button" class="btn btn-yellow diag-card-btn" id="diagCardBtn" hidden>保存诊断卡</button>
+        <div class="share-preview" id="diagPreview" hidden>
+          <div class="share-preview-head">
+            <b>AI诊断卡</b>
+            <button type="button" class="share-close" id="diagClose">关闭</button>
+          </div>
+          <img id="diagImg" alt="生成的AI诊断卡预览，含照片和诊断结论" />
+          <div class="btn-row share-actions">
+            <a class="btn btn-yellow share-save" id="diagSave" href="#" download="番茄AI诊断卡.png">保存图片</a>
+            <button type="button" class="btn btn-white" id="diagShare">分享给朋友</button>
+          </div>
+          <p class="share-note">也可以长按图片保存，下次拍照时对比叶子有没有好转。</p>
+        </div>
 
         <p class="ai-sub-title chat" style="margin-top:20px">问问AI</p>
         <div class="ai-chat-log" id="aiChatLog" aria-live="polite">
@@ -2392,6 +2461,7 @@
 
         /* Photo diagnosis: preview, compress to <=1024px JPEG, then send. */
         var aiPhotoDataUrl = "";
+        var aiDiagnosisText = "";
         $("aiPhotoInput").addEventListener("change", function (e) {
           var file = e.target.files && e.target.files[0];
           if (!file) return;
@@ -2404,12 +2474,15 @@
             canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
             canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
             aiPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+            aiDiagnosisText = "";
             $("aiPreviewImg").src = aiPhotoDataUrl;
             $("aiPreviewBox").hidden = false;
             $("aiDiagnoseBtn").hidden = false;
             var result = $("aiDiagnoseResult");
             result.hidden = true;
             result.textContent = "";
+            $("diagCardBtn").hidden = true;
+            $("diagPreview").hidden = true;
             URL.revokeObjectURL(url);
           };
           img.onerror = function () {
@@ -2422,6 +2495,15 @@
         function aiShowDiagnose(kind, text) {
           var box = $("aiDiagnoseResult");
           box.hidden = false;
+          /* The diagnosis-card button only appears once a real result is in. */
+          if (kind === "ok") {
+            aiDiagnosisText = text;
+            $("diagCardBtn").hidden = false;
+          } else {
+            if (kind === "error") aiDiagnosisText = "";
+            $("diagCardBtn").hidden = true;
+            if (kind === "loading") $("diagPreview").hidden = true;
+          }
           box.className = "ai-result" + (kind === "error" ? " error" : "");
           box.innerHTML = "";
           var title = document.createElement("span");
@@ -2504,6 +2586,406 @@
         });
         document.querySelectorAll("#aiQuickChips .chip").forEach(function (chip) {
           chip.addEventListener("click", function () { aiSend(chip.textContent); });
+        });
+
+        /* ---------------- share poster + AI diagnosis card (Canvas) ----------------
+           Both images are drawn locally at 750x1100 in the summer-market
+           style (red-white awning, thick ink borders, sticker pills) and
+           shown as an in-page preview with save / system-share actions.
+           No formulas or coefficients are printed on either image. */
+        var INK = "#26351f", TOMATO = "#f0442e", TOMATO_DARK = "#c9331f",
+            SUNNY = "#ffe45c", LEAF = "#3d8b37", LEAF_DARK = "#2c6e27";
+        var CANVAS_FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
+        var shareBlobs = {}, shareUrls = {};
+
+        function todayStr() {
+          var now = new Date();
+          return now.getFullYear() + "-" +
+            String(now.getMonth() + 1).padStart(2, "0") + "-" +
+            String(now.getDate()).padStart(2, "0");
+        }
+        function setFont(ctx, weight, size) {
+          ctx.font = weight + " " + size + "px " + CANVAS_FONT;
+        }
+        /* Shrink a font size until the text fits maxWidth. */
+        function fitFont(ctx, text, weight, size, maxWidth) {
+          setFont(ctx, weight, size);
+          while (size > 18 && ctx.measureText(text).width > maxWidth) {
+            size -= 2;
+            setFont(ctx, weight, size);
+          }
+          return size;
+        }
+        function roundRectPath(ctx, x, y, w, h, r) {
+          r = Math.min(r, w / 2, h / 2);
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        }
+        /* Card with the page's offset hard shadow + thick ink border. */
+        function drawCard(ctx, x, y, w, h, r, fill) {
+          roundRectPath(ctx, x + 7, y + 7, w, h, r);
+          ctx.fillStyle = "rgba(38,53,31,.9)";
+          ctx.fill();
+          roundRectPath(ctx, x, y, w, h, r);
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = INK;
+          ctx.stroke();
+        }
+        function drawAwning(ctx, w, h) {
+          var stripe = 56;
+          for (var x = 0, i = 0; x < w; x += stripe, i++) {
+            ctx.fillStyle = i % 2 ? "#fffdf4" : TOMATO;
+            ctx.fillRect(x, 0, stripe, h);
+          }
+          ctx.fillStyle = INK;
+          ctx.fillRect(0, h - 4, w, 4);
+        }
+        function drawBottomStripe(ctx, w, h, totalH) {
+          var stripe = 52;
+          for (var x = 0, i = 0; x < w; x += stripe, i++) {
+            ctx.fillStyle = i % 2 ? "#fffdf4" : TOMATO;
+            ctx.fillRect(x, totalH - h, stripe, h);
+          }
+          ctx.fillStyle = INK;
+          ctx.fillRect(0, totalH - h, w, 4);
+        }
+        function drawDots(ctx, w, h) {
+          var colors = ["rgba(240,68,46,.16)", "rgba(61,139,55,.16)"];
+          for (var y = 24, row = 0; y < h; y += 38, row++) {
+            for (var x = 24 + (row % 2) * 19, col = 0; x < w; x += 38, col++) {
+              ctx.beginPath();
+              ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+              ctx.fillStyle = colors[(row + col) % 2];
+              ctx.fill();
+            }
+          }
+        }
+        /* Sticker pill, optionally tilted. Returns its width. */
+        function drawPill(ctx, x, y, text, bg, color, size, rotateDeg) {
+          setFont(ctx, 900, size);
+          var w = ctx.measureText(text).width + size * 1.5;
+          var h = size * 1.75;
+          ctx.save();
+          ctx.translate(x + w / 2, y + h / 2);
+          ctx.rotate((rotateDeg || 0) * Math.PI / 180);
+          roundRectPath(ctx, -w / 2 + 4, -h / 2 + 4, w, h, h / 2);
+          ctx.fillStyle = "rgba(38,53,31,.9)";
+          ctx.fill();
+          roundRectPath(ctx, -w / 2, -h / 2, w, h, h / 2);
+          ctx.fillStyle = bg;
+          ctx.fill();
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = INK;
+          ctx.stroke();
+          ctx.fillStyle = color;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(text, 0, 2);
+          ctx.restore();
+          return w;
+        }
+        /* Wrap Chinese text character by character; keeps paragraph breaks. */
+        function wrapLines(ctx, text, maxWidth, maxLines) {
+          var lines = [];
+          String(text).split(/\n+/).forEach(function (para) {
+            para = para.trim();
+            if (!para) return;
+            var line = "";
+            for (var i = 0; i < para.length; i++) {
+              var ch = para.charAt(i);
+              if (line && ctx.measureText(line + ch).width > maxWidth) {
+                lines.push(line);
+                line = ch === " " ? "" : ch;
+              } else {
+                line += ch;
+              }
+            }
+            if (line.trim()) lines.push(line.trim());
+          });
+          if (maxLines && lines.length > maxLines) {
+            lines = lines.slice(0, maxLines);
+            var last = lines[maxLines - 1];
+            while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) {
+              last = last.slice(0, -1);
+            }
+            lines[maxLines - 1] = last + "…";
+          }
+          return lines;
+        }
+        /* Cover-crop an image into a box (like CSS object-fit: cover). */
+        function drawCover(ctx, img, x, y, w, h) {
+          var scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+          var sw = w / scale, sh = h / scale;
+          var sx = (img.naturalWidth - sw) / 2, sy = (img.naturalHeight - sh) / 2;
+          ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        }
+
+        /* Show a drawn canvas in its preview panel and wire up save/share. */
+        function presentShareImage(kind, canvas, filename) {
+          var img = $(kind + "Img"), save = $(kind + "Save"), panel = $(kind + "Preview");
+          function apply(url, blob) {
+            if (shareUrls[kind]) URL.revokeObjectURL(shareUrls[kind]);
+            shareUrls[kind] = blob ? url : null;
+            shareBlobs[kind] = blob ? { blob: blob, filename: filename } : null;
+            img.src = url;
+            save.href = url;
+            save.setAttribute("download", filename);
+            panel.hidden = false;
+            panel.scrollIntoView({
+              behavior: prefersReduced ? "auto" : "smooth", block: "nearest"
+            });
+          }
+          if (canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              if (blob) apply(URL.createObjectURL(blob), blob);
+              else apply(canvas.toDataURL("image/png"), null);
+            }, "image/png");
+          } else {
+            apply(canvas.toDataURL("image/png"), null);
+          }
+        }
+        function shareGeneratedImage(kind, title) {
+          var entry = shareBlobs[kind];
+          function fallback() { toast("这个浏览器不能直接分享，长按图片保存后发送"); }
+          if (!entry || !navigator.share) { fallback(); return; }
+          var file;
+          try { file = new File([entry.blob], entry.filename, { type: "image/png" }); }
+          catch (e) { fallback(); return; }
+          if (navigator.canShare && !navigator.canShare({ files: [file] })) {
+            fallback();
+            return;
+          }
+          navigator.share({ title: title, files: [file] }).catch(function (err) {
+            if (!err || err.name !== "AbortError") fallback();
+          });
+        }
+        function bindSharePanel(kind, title) {
+          $(kind + "Close").addEventListener("click", function () {
+            $(kind + "Preview").hidden = true;
+          });
+          var shareBtn = $(kind + "Share");
+          if (!navigator.share) {
+            shareBtn.hidden = true;
+            shareBtn.parentNode.classList.add("single");
+          }
+          shareBtn.addEventListener("click", function () {
+            shareGeneratedImage(kind, title);
+          });
+        }
+        bindSharePanel("poster", "番茄施肥单");
+        bindSharePanel("diag", "番茄AI诊断卡");
+
+        /* ----- poster: this season's fertilizer plan as one image ----- */
+        var FERT_CARD_STYLE = {
+          urea: { bg: "#d8efc9", dot: LEAF, name: LEAF_DARK },
+          phos: { bg: "#ffe89a", dot: "#e8a812", name: "#8a5f00" },
+          pota: { bg: "#ffc9b8", dot: TOMATO, name: TOMATO_DARK }
+        };
+        function drawPoster() {
+          var W = 750, H = 1100;
+          var canvas = document.createElement("canvas");
+          canvas.width = W; canvas.height = H;
+          var ctx = canvas.getContext("2d");
+          var r = calculate();
+          var stage = STAGES[state.stage];
+
+          ctx.fillStyle = "#fff2c8";
+          ctx.fillRect(0, 0, W, H);
+          drawDots(ctx, W, H);
+          drawAwning(ctx, W, 54);
+
+          drawPill(ctx, 44, 82, "助农志愿 · 夏日市集", TOMATO, "#fff", 26, -2);
+
+          /* Title with the red middle, like the page header. */
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          var titleSize = 86, tx = 44, ty = 228;
+          setFont(ctx, 900, titleSize);
+          ctx.fillStyle = INK;
+          ctx.fillText("番茄", tx, ty);
+          tx += ctx.measureText("番茄").width;
+          ctx.fillStyle = TOMATO;
+          ctx.fillText("施肥", tx, ty);
+          tx += ctx.measureText("施肥").width;
+          ctx.fillStyle = INK;
+          ctx.fillText("助手", tx, ty);
+
+          /* Stage / area / yield summary card. */
+          drawCard(ctx, 40, 262, 670, 142, 26, "#ffffff");
+          var line1 = stage.name + " · " + Number(state.area).toFixed(1) + " 亩";
+          fitFont(ctx, line1, 900, 46, 606);
+          ctx.fillStyle = INK;
+          ctx.textAlign = "left";
+          ctx.fillText(line1, 72, 330);
+          var line2 = "预计产量 " + fmt(state.yieldPerMu) + " 公斤/亩 · 总产量 " +
+            fmt(Math.round(state.area * state.yieldPerMu)) + " 公斤";
+          fitFont(ctx, line2, 700, 31, 606);
+          ctx.fillStyle = "rgba(38,53,31,.78)";
+          ctx.fillText(line2, 72, 378);
+
+          /* Three fertilizers: kilos + 50kg bags, nutrient color code. */
+          var y = 432;
+          FERTS.forEach(function (f) {
+            var style = FERT_CARD_STYLE[f.key];
+            var total = r.total[f.key];
+            drawCard(ctx, 40, y, 670, 124, 24, style.bg);
+            ctx.beginPath();
+            ctx.arc(88, y + 46, 13, 0, Math.PI * 2);
+            ctx.fillStyle = style.dot;
+            ctx.fill();
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = INK;
+            ctx.stroke();
+            setFont(ctx, 900, 42);
+            ctx.fillStyle = style.name;
+            ctx.textAlign = "left";
+            ctx.fillText(f.name, 116, y + 60);
+            setFont(ctx, 700, 26);
+            ctx.fillStyle = "rgba(38,53,31,.72)";
+            ctx.fillText(f.role, 116, y + 98);
+            var amount = fmt1(total) + " 公斤";
+            fitFont(ctx, amount, 900, 56, 300);
+            ctx.fillStyle = INK;
+            ctx.textAlign = "right";
+            ctx.fillText(amount, 678, y + 64);
+            setFont(ctx, 800, 28);
+            ctx.fillStyle = TOMATO_DARK;
+            ctx.fillText("买 " + Math.ceil(total / 50) + " 袋（50公斤/袋）", 678, y + 102);
+            y += 124 + 18;
+          });
+
+          /* Split-application reminder band. */
+          drawCard(ctx, 40, y + 2, 670, 96, 24, LEAF);
+          ctx.textAlign = "center";
+          setFont(ctx, 900, 36);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("分次施用，不要一次施完", W / 2, y + 48);
+          setFont(ctx, 700, 27);
+          ctx.fillStyle = "rgba(255,255,255,.92)";
+          ctx.fillText("尿素、硫酸钾分4次追施，磷肥以基肥为主", W / 2, y + 84);
+
+          /* Footer: date + the public link, then the awning stripe. */
+          ctx.fillStyle = "rgba(38,53,31,.75)";
+          setFont(ctx, 700, 26);
+          ctx.fillText(todayStr() + " · 打开链接，拖动滑杆就能算", W / 2, 1006);
+          ctx.fillStyle = TOMATO_DARK;
+          fitFont(ctx, "dairuofan211-tech.github.io", 900, 36, 640);
+          ctx.fillText("dairuofan211-tech.github.io", W / 2, 1050);
+          drawBottomStripe(ctx, W, 30, H);
+          return canvas;
+        }
+        $("posterBtn").addEventListener("click", function () {
+          presentShareImage("poster", drawPoster(), "番茄施肥单.png");
+          toast("海报生成好啦，可以保存或分享");
+        });
+
+        /* ----- diagnosis card: photo + conclusion summary ----- */
+        function cleanDiagnosis(text) {
+          return String(text || "")
+            .replace(/\*\*/g, "")
+            .replace(/`/g, "")
+            .replace(/^#{1,6}\s*/gm, "")
+            .replace(/^\s*[-•]\s*/gm, "")
+            .trim();
+        }
+        function drawDiagCard(photoImg) {
+          var W = 750, H = 1100;
+          var canvas = document.createElement("canvas");
+          canvas.width = W; canvas.height = H;
+          var ctx = canvas.getContext("2d");
+          var stage = STAGES[state.stage];
+
+          ctx.fillStyle = "#dceffd";
+          ctx.fillRect(0, 0, W, H);
+          drawDots(ctx, W, H);
+          drawAwning(ctx, W, 54);
+
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          setFont(ctx, 900, 64);
+          ctx.fillStyle = INK;
+          ctx.fillText("AI诊断卡", 44, 150);
+          drawPill(ctx, 486, 96, "番茄施肥助手", SUNNY, INK, 26, 2);
+
+          /* User photo, cover-cropped into the top half. */
+          var px = 40, py = 182, pw = 670, ph = 320;
+          roundRectPath(ctx, px + 7, py + 7, pw, ph, 26);
+          ctx.fillStyle = "rgba(38,53,31,.9)";
+          ctx.fill();
+          ctx.save();
+          roundRectPath(ctx, px, py, pw, ph, 26);
+          ctx.clip();
+          if (photoImg) {
+            drawCover(ctx, photoImg, px, py, pw, ph);
+          } else {
+            ctx.fillStyle = "#dfe8d2";
+            ctx.fillRect(px, py, pw, ph);
+            setFont(ctx, 900, 34);
+            ctx.fillStyle = LEAF_DARK;
+            ctx.textAlign = "center";
+            ctx.fillText("番茄照片", W / 2, py + ph / 2 + 12);
+          }
+          ctx.restore();
+          roundRectPath(ctx, px, py, pw, ph, 26);
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = INK;
+          ctx.stroke();
+
+          /* Stage / area / date sticker. */
+          var meta = stage.name + " · " + Number(state.area).toFixed(1) + " 亩 · " + todayStr();
+          setFont(ctx, 900, 28);
+          var metaW = ctx.measureText(meta).width + 56;
+          drawPill(ctx, (W - metaW) / 2, 520, meta, SUNNY, INK, 28, -1);
+
+          /* Conclusion summary: first ~200 characters, wrapped. */
+          drawCard(ctx, 40, 590, 670, 380, 26, "#ffffff");
+          ctx.textAlign = "left";
+          setFont(ctx, 900, 32);
+          ctx.fillStyle = "#1f7a8c";
+          ctx.fillText("诊断结论", 72, 646);
+          var summary = cleanDiagnosis(aiDiagnosisText);
+          if (summary.length > 200) summary = summary.slice(0, 200);
+          setFont(ctx, 600, 27);
+          ctx.fillStyle = INK;
+          var lines = wrapLines(ctx, summary, 606, 8);
+          lines.forEach(function (line, i) {
+            ctx.fillText(line, 72, 692 + i * 36);
+          });
+
+          ctx.textAlign = "center";
+          setFont(ctx, 700, 25);
+          ctx.fillStyle = "rgba(38,53,31,.78)";
+          ctx.fillText("AI建议仅供参考，严重病害请找当地农技人员", W / 2, 1014);
+          ctx.fillStyle = TOMATO_DARK;
+          fitFont(ctx, "dairuofan211-tech.github.io", 900, 30, 640);
+          ctx.fillText("dairuofan211-tech.github.io", W / 2, 1052);
+          drawBottomStripe(ctx, W, 30, H);
+          return canvas;
+        }
+        $("diagCardBtn").addEventListener("click", function () {
+          if (!aiDiagnosisText) { toast("先完成一次拍照诊断"); return; }
+          var btn = $("diagCardBtn");
+          btn.disabled = true;
+          var original = btn.textContent;
+          btn.textContent = "生成中…";
+          function finish(photoImg) {
+            presentShareImage("diag", drawDiagCard(photoImg), "番茄AI诊断卡.png");
+            btn.disabled = false;
+            btn.textContent = original;
+            toast("诊断卡生成好啦，可以保存或分享");
+          }
+          if (!aiPhotoDataUrl) { finish(null); return; }
+          var img = new Image();
+          img.onload = function () { finish(img); };
+          img.onerror = function () { finish(null); };
+          img.src = aiPhotoDataUrl;
         });
 
         /* ---------------- bottom tab pages ---------------- */
